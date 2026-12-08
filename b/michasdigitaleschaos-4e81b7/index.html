@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Micha × Alessa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url('/assets/fonts/plus-jakarta-sans-latin-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url('/assets/fonts/plus-jakarta-sans-latin-ext-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+</head>
+<body>
+
+<style>
+/* Layout: one narrow reading column – pitch, proof numbers, need/bring table, work, answers, contact. Brand tokens from alessamedia.de */
+:root {
+  --bg:#ffffff; --surface:#fbfafe; --ink:#15103a; --muted:#5d5985; --line:#ece8f8;
+  --violet:#7c3aed; --pink:#db2777; --amber:#d97706; --chip:#f5f3ff;
+  --todo-bg:#fef3c7; --todo-fg:#78350f; --todo-line:#d97706;
+  --grad:linear-gradient(110deg,#7c3aed,#ec4899 55%,#f59e0b);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0e0a26; --surface:#161034; --ink:#efecfd; --muted:#aaa6cc; --line:#2a2352;
+  --violet:#a78bfa; --pink:#f472b6; --amber:#fbbf24; --chip:#1f1846;
+  --todo-bg:#3b2a06; --todo-fg:#fde68a; --todo-line:#f59e0b; color-scheme:dark } }
+:root[data-theme="dark"] {
+  --bg:#0e0a26; --surface:#161034; --ink:#efecfd; --muted:#aaa6cc; --line:#2a2352;
+  --violet:#a78bfa; --pink:#f472b6; --amber:#fbbf24; --chip:#1f1846;
+  --todo-bg:#3b2a06; --todo-fg:#fde68a; --todo-line:#f59e0b; color-scheme:dark }
+* { box-sizing:border-box }
+body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+.wrap { max-width:760px; margin:0 auto; padding-block:28px 64px; display:flex; flex-direction:column; gap:56px }
+a { color:var(--violet) }
+a:focus-visible, button:focus-visible { outline:2px solid var(--violet); outline-offset:3px; border-radius:6px }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px }
+.brand { font-weight:800; letter-spacing:-.01em; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:8px }
+.brand i { width:12px; height:12px; border-radius:50%; background:var(--grad); display:inline-block }
+.for { color:var(--muted); background:var(--chip); padding:4px 12px; border-radius:999px }
+.hero { display:flex; flex-direction:column; gap:18px }
+.eyebrow { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--pink); margin:0 }
+h1 { font-size:clamp(2rem, 1.3rem + 3.2vw, 3rem); line-height:1.12; letter-spacing:-.025em; font-weight:800; margin:0; text-wrap:balance }
+h1 em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent }
+.lead { font-size:1.125rem; color:var(--muted); margin:0; max-width:62ch }
+.cta { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px }
+.btn { font:inherit; font-weight:700; font-size:15px; border-radius:999px; padding:11px 20px; text-decoration:none; cursor:pointer; border:1.5px solid var(--ink); background:transparent; color:var(--ink) }
+.btn.primary { background:var(--ink); color:var(--bg) }
+.btn:hover { border-color:var(--violet) }
+.stats { display:grid; grid-template-columns:repeat(var(--cols,3),minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.stat { background:var(--surface); padding:18px 18px 16px; display:flex; flex-direction:column; gap:4px }
+@media (max-width:560px) { .stats { grid-template-columns:repeat(var(--cols-m,1),minmax(0,1fr)) } }
+.num { font-size:1.75rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1 }
+.lbl { font-size:13.5px; color:var(--muted); line-height:1.4 }
+section { display:flex; flex-direction:column; gap:18px }
+h2 { font-size:1.375rem; letter-spacing:-.015em; margin:0; font-weight:800 }
+.table { display:flex; flex-direction:column; border-top:1px solid var(--line) }
+.thead, .row { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:24px; padding:14px 0; border-bottom:1px solid var(--line) }
+.thead { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:10px 0 }
+.need { font-weight:700 }
+.have { color:var(--muted) }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+@media (max-width:480px) { .cards { grid-template-columns:1fr } }
+.card { display:flex; flex-direction:column; gap:6px; padding:16px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); background:var(--surface); transition:border-color .15s }
+.card:hover { border-color:var(--violet) }
+.cname { font-weight:800 }
+.csub { font-size:14px; color:var(--muted); line-height:1.45 }
+.tags { list-style:none; padding:0; margin:4px 0 0; display:flex; flex-wrap:wrap; gap:6px }
+.tags li { font-size:12px; font-weight:600; background:var(--chip); color:var(--violet); padding:2px 9px; border-radius:999px }
+.cgo { font-size:13px; font-weight:700; color:var(--violet); margin-top:auto; padding-top:6px }
+.qa { display:flex; flex-direction:column; gap:20px }
+.qa-item h3 { font-size:1rem; margin:0 0 4px; font-weight:800 }
+.qa-item p { margin:0; color:var(--muted); max-width:66ch }
+.links { margin:0; padding-left:20px; color:var(--muted) }
+.plan { margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px; color:var(--muted) }
+.plan strong { color:var(--ink) }
+.plan-intro { margin:0; color:var(--muted) }
+.show video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; display:block }
+.show-text { margin:0; color:var(--muted); max-width:66ch }
+mark.todo { background:var(--todo-bg); color:var(--todo-fg); border:1.5px dashed var(--todo-line); border-radius:6px; padding:0 5px; font-weight:600 }
+.contact { border-radius:20px; padding:28px; background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; gap:14px; position:relative; overflow:hidden }
+.contact::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--grad) }
+.contact h2 { font-size:1.6rem }
+.mailrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.mailaddr { font-weight:700; font-size:1.05rem; user-select:all; word-break:break-all }
+.small { font-size:14px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap }
+@media (max-width:560px) {
+  .thead { display:none }
+  .row { grid-template-columns:1fr; gap:4px }
+  .wrap { gap:44px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition:none !important } }
+.reelbox{display:flex;justify-content:center;margin:8px 0 12px}.reelbox video,.reel-ph{display:block;height:auto;object-fit:cover;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 40px rgba(21,16,58,.12)}.reel-ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}.reelcap{text-align:center;color:var(--muted);margin:0 auto;max-width:46ch}.body{font-size:1.0625rem;line-height:1.65;margin:0;max-width:62ch}
+</style>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://alessamedia.de" target="_blank" rel="noopener"><i></i>alessa media</a>
+    <span class="for">Bewerbung: Video Editorin</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Wanderschuh · Micha's Digitales Chaos · YouTube</p>
+    <h1>Du machst die Kilometer. <em>Ich sorge dafür, dass man jeden davon spürt.</em></h1>
+    <p class="lead">Hallo Micha, ich bin Alessa, freiberufliche Video-Editorin aus München. Ich habe mir deine Videos angeschaut, von den ersten 100 Metern bis zum Heartbeat Ultra in Fulda, und würde dich auf dem Weg zum Mammutmarsch sehr gerne begleiten.</p>
+    <div class="cta">
+      <a class="btn primary" href="#kontakt">Schreib mir</a>
+      <a class="btn" href="https://alessamedia.de/index.html#work" target="_blank" rel="noopener">Portfolio ansehen ↗</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Warum ich gut zu deinem Kanal passe</h2>
+    <div class="qa">
+      <div class="qa-item"><h3>Ich verstehe jedes Wort</h3><p>Ich bin Muttersprachlerin. Du brauchst also keine Übersetzung für mich, und ich höre sofort, welche Momente echt sind und welche Pausen raus können.</p></div>
+      <div class="qa-item"><h3>Wöchentliche Videos sind mein Alltag</h3><p>Seit knapp drei Jahren schneide ich jede Woche YouTube-Videos und Shorts für einen Creator mit über 130.000 Abonnenten auf YouTube. Pünktlich liefern und einen Stil über viele Folgen gleich halten, gehört da einfach dazu.</p></div>
+      <div class="qa-item"><h3>Deine Persönlichkeit bleibt drin</h3><p>Deine Videos leben von dir: von den ehrlichen Momenten, dem Schnaufen am Berg, den Zweifeln, der Freude am Ziel und von deinen Lachern, ob aus Freude oder aus Verzweiflung, wenn mal wieder etwas nicht nach Plan läuft. Genau das macht dich so sympathisch. Deshalb ist mir wichtig, dass all das drinbleibt und richtig zur Geltung kommt, mit einem starken Einstieg und einem Tempo, das mitzieht.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ein paar Arbeiten</h2>
+    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"><a class="card" href="https://www.youtube.com/watch?v=OAEUmMKLV-E" target="_blank" rel="noopener"><span class="cname">Pitti Uomo Vlog</span><span class="csub">Reise-Vlog aus Florenz für @derstilberater (über 130.000 Abonnenten), ein Beispiel aus meiner wöchentlichen Arbeit für ihn</span><ul class="tags"><li>Vlog</li><li>Reise</li><li>YouTube</li></ul><span class="cgo">ansehen ↗</span></a><a class="card" href="https://www.youtube.com/watch?v=4x1Aqodd8C8" target="_blank" rel="noopener"><span class="cname">GIZ</span><span class="csub">„My Region is the Lab“: Interviews und B-Roll, vor Ort gedreht</span><ul class="tags"><li>Outdoor</li><li>Doku</li></ul><span class="cgo">ansehen ↗</span></a><a class="card" href="https://www.youtube.com/watch?v=j-hhKnK89Bg" target="_blank" rel="noopener"><span class="cname">RKW</span><span class="csub">Social Entrepreneurship – Behind the Scenes: ganz nah dran an Unternehmern und ihren Ideen</span><ul class="tags"><li>Behind the Scenes</li><li>Doku</li></ul><span class="cgo">ansehen ↗</span></a><a class="card" href="https://vimeo.com/294643469" target="_blank" rel="noopener"><span class="cname">forstory</span><span class="csub">Impact-Teaser: ein Event, zusammengefasst in einem kurzen, emotionalen Film</span><ul class="tags"><li>Teaser</li><li>Impact-Film</li></ul><span class="cgo">ansehen ↗</span></a></div>
+  </section>
+
+  <section><h2>Preis und Lieferzeit</h2><div class="qa">
+    <div class="qa-item"><h3>Pro Video (ca. 12 Minuten)</h3><p>Normalerweise liegt so ein Video bei mir je nach Aufwand zwischen 200 und 300 €. Dein Kanal ist noch im Aufbau, und ich finde richtig toll, was du da machst. Deshalb würde ich bei dir mit 200 € pro Video starten, und dann schauen wir, ob es sich für uns beide gut anfühlt. Eine Feedback-Runde ist natürlich drin.</p></div>
+    <div class="qa-item"><h3>Lieferzeit</h3><p>Innerhalb von 72 Stunden, nachdem das Material im Ordner liegt.</p></div>
+    <div class="qa-item"><h3>Testvideo</h3><p>Gerne starten wir mit einem Testvideo. Dann siehst du direkt, ob es passt.</p></div>
+  </div></section>
+
+  <section class="contact" id="kontakt">
+    <h2 style="text-wrap:balance">Ich freue mich auf deine Nachricht und auf die nächste Etappe!</h2>
+    <div class="mailrow">
+      <span class="mailaddr" id="mail">alessa.wieler@icloud.com</span>
+      <button class="btn" type="button" id="copy">Kopieren</button>
+    </div>
+    <div class="small">
+      <span>Alessa Wieler · Freelance Video &amp; Audio Editor · München</span>
+      <a href="https://alessamedia.de" target="_blank" rel="noopener">alessamedia.de</a>
+      <a href="https://www.linkedin.com/in/alessa-nienartowicz/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, txt = 'alessa.wieler@icloud.com';
+  function done() { b.textContent = 'Kopiert'; setTimeout(function () { b.textContent = 'Kopieren'; }, 1600); }
+  function select() { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  try { navigator.clipboard.writeText(txt).then(done, select); } catch (e) { select(); }
+});
+</script>
+
+</body>
+</html>
